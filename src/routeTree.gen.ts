@@ -12,8 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuditorRouteImport } from './routes/auditor'
 import { Route as BuatRouteImport } from './routes/buat'
+import { Route as GabungRouteImport } from './routes/gabung'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as BatchBatchIdRouteImport } from './routes/batch.$batchId'
+import { Route as CekIndexRouteImport } from './routes/cek.index'
+import { Route as CekBatchIdRouteImport } from './routes/cek.$batchId'
 import { Route as KirimBatchIdRouteImport } from './routes/kirim.$batchId'
+import { Route as PecahBatchIdRouteImport } from './routes/pecah.$batchId'
 import { Route as ProsesBatchIdRouteImport } from './routes/proses.$batchId'
 import { Route as TerimaBatchIdRouteImport } from './routes/terima.$batchId'
 
@@ -32,14 +37,39 @@ const BuatRoute = BuatRouteImport.update({
   path: '/buat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GabungRoute = GabungRouteImport.update({
+  id: '/gabung',
+  path: '/gabung',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BatchBatchIdRoute = BatchBatchIdRouteImport.update({
   id: '/batch/$batchId',
   path: '/batch/$batchId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CekIndexRoute = CekIndexRouteImport.update({
+  id: '/cek/',
+  path: '/cek/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CekBatchIdRoute = CekBatchIdRouteImport.update({
+  id: '/cek/$batchId',
+  path: '/cek/$batchId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KirimBatchIdRoute = KirimBatchIdRouteImport.update({
   id: '/kirim/$batchId',
   path: '/kirim/$batchId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PecahBatchIdRoute = PecahBatchIdRouteImport.update({
+  id: '/pecah/$batchId',
+  path: '/pecah/$batchId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProsesBatchIdRoute = ProsesBatchIdRouteImport.update({
@@ -57,29 +87,44 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auditor': typeof AuditorRoute
   '/buat': typeof BuatRoute
+  '/gabung': typeof GabungRoute
+  '/login': typeof LoginRoute
   '/batch/$batchId': typeof BatchBatchIdRoute
+  '/cek/$batchId': typeof CekBatchIdRoute
   '/kirim/$batchId': typeof KirimBatchIdRoute
+  '/pecah/$batchId': typeof PecahBatchIdRoute
   '/proses/$batchId': typeof ProsesBatchIdRoute
   '/terima/$batchId': typeof TerimaBatchIdRoute
+  '/cek/': typeof CekIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auditor': typeof AuditorRoute
   '/buat': typeof BuatRoute
+  '/gabung': typeof GabungRoute
+  '/login': typeof LoginRoute
   '/batch/$batchId': typeof BatchBatchIdRoute
+  '/cek/$batchId': typeof CekBatchIdRoute
   '/kirim/$batchId': typeof KirimBatchIdRoute
+  '/pecah/$batchId': typeof PecahBatchIdRoute
   '/proses/$batchId': typeof ProsesBatchIdRoute
   '/terima/$batchId': typeof TerimaBatchIdRoute
+  '/cek': typeof CekIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/auditor': typeof AuditorRoute
   '/buat': typeof BuatRoute
+  '/gabung': typeof GabungRoute
+  '/login': typeof LoginRoute
   '/batch/$batchId': typeof BatchBatchIdRoute
+  '/cek/$batchId': typeof CekBatchIdRoute
   '/kirim/$batchId': typeof KirimBatchIdRoute
+  '/pecah/$batchId': typeof PecahBatchIdRoute
   '/proses/$batchId': typeof ProsesBatchIdRoute
   '/terima/$batchId': typeof TerimaBatchIdRoute
+  '/cek/': typeof CekIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -87,38 +132,58 @@ export interface FileRouteTypes {
     | '/'
     | '/auditor'
     | '/buat'
+    | '/gabung'
+    | '/login'
     | '/batch/$batchId'
+    | '/cek/$batchId'
     | '/kirim/$batchId'
+    | '/pecah/$batchId'
     | '/proses/$batchId'
     | '/terima/$batchId'
+    | '/cek/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auditor'
     | '/buat'
+    | '/gabung'
+    | '/login'
     | '/batch/$batchId'
+    | '/cek/$batchId'
     | '/kirim/$batchId'
+    | '/pecah/$batchId'
     | '/proses/$batchId'
     | '/terima/$batchId'
+    | '/cek'
   id:
     | '__root__'
     | '/'
     | '/auditor'
     | '/buat'
+    | '/gabung'
+    | '/login'
     | '/batch/$batchId'
+    | '/cek/$batchId'
     | '/kirim/$batchId'
+    | '/pecah/$batchId'
     | '/proses/$batchId'
     | '/terima/$batchId'
+    | '/cek/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuditorRoute: typeof AuditorRoute
   BuatRoute: typeof BuatRoute
+  GabungRoute: typeof GabungRoute
+  LoginRoute: typeof LoginRoute
   BatchBatchIdRoute: typeof BatchBatchIdRoute
+  CekBatchIdRoute: typeof CekBatchIdRoute
   KirimBatchIdRoute: typeof KirimBatchIdRoute
+  PecahBatchIdRoute: typeof PecahBatchIdRoute
   ProsesBatchIdRoute: typeof ProsesBatchIdRoute
   TerimaBatchIdRoute: typeof TerimaBatchIdRoute
+  CekIndexRoute: typeof CekIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -144,6 +209,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gabung': {
+      id: '/gabung'
+      path: '/gabung'
+      fullPath: '/gabung'
+      preLoaderRoute: typeof GabungRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/batch/$batchId': {
       id: '/batch/$batchId'
       path: '/batch/$batchId'
@@ -151,11 +230,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BatchBatchIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cek/': {
+      id: '/cek/'
+      path: '/cek'
+      fullPath: '/cek/'
+      preLoaderRoute: typeof CekIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cek/$batchId': {
+      id: '/cek/$batchId'
+      path: '/cek/$batchId'
+      fullPath: '/cek/$batchId'
+      preLoaderRoute: typeof CekBatchIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/kirim/$batchId': {
       id: '/kirim/$batchId'
       path: '/kirim/$batchId'
       fullPath: '/kirim/$batchId'
       preLoaderRoute: typeof KirimBatchIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pecah/$batchId': {
+      id: '/pecah/$batchId'
+      path: '/pecah/$batchId'
+      fullPath: '/pecah/$batchId'
+      preLoaderRoute: typeof PecahBatchIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/proses/$batchId': {
@@ -179,10 +279,15 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuditorRoute: AuditorRoute,
   BuatRoute: BuatRoute,
+  GabungRoute: GabungRoute,
+  LoginRoute: LoginRoute,
   BatchBatchIdRoute: BatchBatchIdRoute,
+  CekBatchIdRoute: CekBatchIdRoute,
   KirimBatchIdRoute: KirimBatchIdRoute,
+  PecahBatchIdRoute: PecahBatchIdRoute,
   ProsesBatchIdRoute: ProsesBatchIdRoute,
   TerimaBatchIdRoute: TerimaBatchIdRoute,
+  CekIndexRoute: CekIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -3,11 +3,14 @@ import { buildEvent } from "./hash";
 import {
   PARTNER_ID,
   canCreate,
+  canMerge,
   canProcess,
   canReceive,
   canSend,
+  canSplit,
   checkPartnerWallet,
   lossOf,
+  round2,
   sendTarget,
   validateBatchId,
   validateWeights,
@@ -246,6 +249,152 @@ export async function processBatch(
       to: me,
       timestamp: now(),
       outputBatchId: input.outputId,
+      photoHash: input.photoHash,
+      sample: false,
+    });
+
+    const signature = await anchorSingleMemo(solana, formatMemoPayload(built));
+    const saved = await appendBuiltEvent({
+      ...built,
+      anchorStatus: "TERCATAT",
+      txSignature: signature,
+    });
+    return { ok: true, event: saved };
+  } catch (error) {
+    if (error instanceof RuleError || error instanceof StoreError) {
+      return { ok: false, error: error.message };
+    }
+    const msg = error instanceof Error ? error.message : "Transaksi Solana gagal.";
+    return { ok: false, error: msg };
+  }
+}
+export async function splitBatch(
+  role: Role,
+  input: {
+    batchId: string;
+    outputs: { id: string; weight: number }[];
+    reason: string;
+    photoHash: string | null;
+  },
+  solana: SolanaSignerContext,
+): Promise<ActionResult> {
+  try {
+    const walletCheck = checkPartnerWallet(role, solana.publicKey?.toBase58());
+    if (!walletCheck.ok) throw new RuleError(walletCheck.error);
+
+    const events = await reload();
+    const batches = deriveBatches(events);
+    const batch = requireBatch(batches, input.batchId);
+    if (!canSplit(batch, role)) {
+      throw new RuleError("Batch ini tidak dapat dipecah oleh peran ini.");
+    }
+    if (input.outputs.length < 2) {
+      throw new RuleError("Pemecahan batch membutuhkan minimal 2 sub-batch hasil.");
+    }
+
+    const existingIds = batches.map((b) => b.id);
+    const seenIds = new Set<string>();
+    for (const out of input.outputs) {
+      check(validateBatchId(out.id, existingIds));
+      if (seenIds.has(out.id)) {
+        throw new RuleError(`ID sub-batch ${out.id} ditulis lebih dari satu kali.`);
+      }
+      seenIds.add(out.id);
+      if (!(out.weight > 0)) {
+        throw new RuleError(`Berat untuk sub-batch ${out.id} harus lebih dari 0 kg.`);
+      }
+    }
+
+    const totalOut = round2(input.outputs.reduce((sum, o) => sum + o.weight, 0));
+    check(validateWeights(batch.weight, totalOut, input.reason));
+
+    const me = PARTNER_ID[role];
+    const built = await buildEvent(events, {
+      batchId: batch.id,
+      type: "SPLIT",
+      weightIn: batch.weight,
+      weightOut: totalOut,
+      loss: lossOf(batch.weight, totalOut),
+      reason: input.reason.trim(),
+      from: me,
+      to: me,
+      timestamp: now(),
+      outputBatchId: input.outputs.map((o) => o.id).join(", "),
+      splitOutputs: input.outputs,
+      photoHash: input.photoHash,
+      sample: false,
+    });
+
+    const signature = await anchorSingleMemo(solana, formatMemoPayload(built));
+    const saved = await appendBuiltEvent({
+      ...built,
+      anchorStatus: "TERCATAT",
+      txSignature: signature,
+    });
+    return { ok: true, event: saved };
+  } catch (error) {
+    if (error instanceof RuleError || error instanceof StoreError) {
+      return { ok: false, error: error.message };
+    }
+    const msg = error instanceof Error ? error.message : "Transaksi Solana gagal.";
+    return { ok: false, error: msg };
+  }
+}
+
+export async function mergeBatches(
+  role: Role,
+  input: {
+    sourceIds: string[];
+    outputId: string;
+    weightOut: number;
+    reason: string;
+    photoHash: string | null;
+  },
+  solana: SolanaSignerContext,
+): Promise<ActionResult> {
+  try {
+    const walletCheck = checkPartnerWallet(role, solana.publicKey?.toBase58());
+    if (!walletCheck.ok) throw new RuleError(walletCheck.error);
+
+    const events = await reload();
+    const batches = deriveBatches(events);
+    if (!canMerge(role)) {
+      throw new RuleError("Peran ini tidak dapat menggabungkan batch.");
+    }
+
+    const uniqueSources = Array.from(new Set(input.sourceIds));
+    if (uniqueSources.length < 2) {
+      throw new RuleError("Pilih minimal 2 batch aktif untuk digabungkan.");
+    }
+
+    const sourceBatches = uniqueSources.map((id) => {
+      const b = requireBatch(batches, id);
+      if (!canSplit(b, role)) {
+        throw new RuleError(
+          `Batch ${b.id} tidak memenuhi syarat penggabungan (status ${b.status}, pemegang ${b.holder}).`,
+        );
+      }
+      return b;
+    });
+
+    check(validateBatchId(input.outputId, batches.map((b) => b.id)));
+
+    const totalIn = round2(sourceBatches.reduce((sum, b) => sum + b.weight, 0));
+    check(validateWeights(totalIn, input.weightOut, input.reason));
+
+    const me = PARTNER_ID[role];
+    const built = await buildEvent(events, {
+      batchId: input.outputId,
+      type: "MERGED",
+      weightIn: totalIn,
+      weightOut: input.weightOut,
+      loss: lossOf(totalIn, input.weightOut),
+      reason: input.reason.trim(),
+      from: me,
+      to: me,
+      timestamp: now(),
+      outputBatchId: input.outputId,
+      mergedFrom: uniqueSources,
       photoHash: input.photoHash,
       sample: false,
     });

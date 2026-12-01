@@ -16,6 +16,7 @@ import {
     StoreGate,
     btnDanger,
     btnPrimary,
+    btnSecondary,
     inputClass,
 } from "@/components/naste/ui";
 
@@ -69,6 +70,7 @@ function Auditor({ state }: { state: StoreState }) {
     const [verification, setVerification] = useState<Verification | null>(null);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [showTamper, setShowTamper] = useState(false);
 
     // A result only counts for the exact data it was computed from.
     const current =
@@ -210,7 +212,34 @@ function Auditor({ state }: { state: StoreState }) {
                     </ol>
                 )}
             </Section>
-            <TamperTool events={events} />
+            <div className="mt-8 border-t border-border pt-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <p className="text-xs font-semibold text-muted-foreground">
+                            Pengujian Ketahanan Integritas
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                            Simulasikan perubahan data lokal untuk menguji deteksi rantai hash dan audit AI.
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        className={btnSecondary}
+                        aria-expanded={showTamper}
+                        onClick={() => setShowTamper((prev) => !prev)}
+                    >
+                        {showTamper
+                            ? "Sembunyikan Alat Uji Manipulasi"
+                            : "Mode Simulasi Audit"}
+                    </button>
+                </div>
+
+                {showTamper ? (
+                    <div className="mt-4">
+                        <TamperTool events={events} />
+                    </div>
+                ) : null}
+            </div>
         </>
     );
 }

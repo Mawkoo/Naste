@@ -1,6 +1,12 @@
 export type Role = "BANK_SAMPAH" | "PENGEPUL" | "FASILITAS" | "AUDITOR";
 
-export type EventType = "COLLECTED" | "TRANSFERRED" | "RECEIVED" | "PROCESSED";
+export type EventType =
+  | "COLLECTED"
+  | "TRANSFERRED"
+  | "RECEIVED"
+  | "PROCESSED"
+  | "SPLIT"
+  | "MERGED";
 
 export const GENESIS = "GENESIS";
 
@@ -28,6 +34,10 @@ export interface LedgerEvent {
   pendingTxBase64?: string | null;
   /** Batch created by a PROCESSED event (the flake batch). */
   outputBatchId: string | null;
+  /** Daftar sub-batch hasil pemecahan (event SPLIT). */
+  splitOutputs?: { id: string; weight: number }[] | null;
+  /** Daftar ID batch asal yang digabung (event MERGED). */
+  mergedFrom?: string[] | null;
   /** SHA-256 of an attached photo; the photo itself is never stored. */
   photoHash: string | null;
   /** True for the seeded example data. */
@@ -48,6 +58,7 @@ export interface Batch {
   status: BatchStatus;
   pendingTo: string | null;
   parentId: string | null;
+  parentIds?: string[];
   childIds: string[];
   needsAudit: boolean;
   sample: boolean;

@@ -137,3 +137,16 @@ export function canProcess(batch: Batch, role: Role): boolean {
     batch.holder === PARTNER_ID.FASILITAS
   );
 }
+
+export function canSplit(batch: Batch, role: Role): boolean {
+  return (
+    role === "PENGEPUL" &&
+    batch.kind === "PET" &&
+    batch.status === "AKTIF" &&
+    batch.holder === PARTNER_ID.PENGEPUL
+  );
+}
+
+export function canMerge(role: Role): boolean {
+  return role === "PENGEPUL";
+}

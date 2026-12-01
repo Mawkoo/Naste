@@ -2,6 +2,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { BatchActions, StatusBadges } from "@/components/naste/BatchCard";
+import { BatchQrPanel } from "@/components/naste/BatchQrPanel";
 import { BatchMissing } from "@/components/naste/BatchSummary";
 import { EventTimeline } from "@/components/naste/EventTimeline";
 import { TanyaIntegritasBatch } from "@/components/naste/TanyaIntegritasBatch";
@@ -129,6 +130,8 @@ function BatchDetail({
                 <div className="mt-4 flex flex-wrap gap-2 empty:hidden">
                     <BatchActions batch={batch} role={role} />
                 </div>
+
+                <BatchQrPanel batchId={batch.id} />
             </div>
 
             <Section title="Penelusuran induk-anak">

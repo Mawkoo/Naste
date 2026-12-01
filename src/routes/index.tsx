@@ -2,7 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { useMemo } from "react";
 
 import { BatchCard } from "@/components/naste/BatchCard";
-import { EmptyState, PageTitle, Section, StoreGate, btnPrimary } from "@/components/naste/ui";
+import { EmptyState, PageTitle, Section, StoreGate, btnPrimary, btnSecondary } from "@/components/naste/ui";
 import { deriveBatches } from "@/lib/naste/batches";
 import { pageHead } from "@/lib/naste/head";
 import { PARTNER_ID, ROLE_LABEL, canCreate, canReceive } from "@/lib/naste/rules";
@@ -81,12 +81,23 @@ function Dashboard({ state }: { state: StoreState }) {
 
   return (
     <>
-      <PageTitle title={`Dashboard ${ROLE_LABEL[role]}`} lead={`Masuk sebagai ${me} (login tiruan).`} />
+      <PageTitle
+        title={`Dashboard ${ROLE_LABEL[role]}`}
+        lead={`ID Mitra Aktif: ${me} · Pantau dan kelola perpindahan batch material PET.`}
+      />
 
       {canCreate(role) ? (
         <Link to="/buat" className={`${btnPrimary} mb-8`}>
           Buat batch baru
         </Link>
+      ) : null}
+
+      {role === "PENGEPUL" && held.length >= 2 ? (
+        <div className="mb-8 flex flex-wrap gap-2">
+          <Link to="/gabung" className={btnSecondary}>
+            Gabung batch (MERGED)
+          </Link>
+        </div>
       ) : null}
 
       {role !== "BANK_SAMPAH" ? (

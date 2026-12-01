@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   Info,
   LayoutDashboard,
+  LogOut,
   PackagePlus,
   Recycle,
   ShieldCheck,
@@ -9,7 +10,6 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 import {
   Sidebar,
   SidebarContent,
@@ -24,9 +24,8 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { ROLES, PARTNER_ID, canCreate } from "@/lib/naste/rules";
-import { clearAll, resetDemo, setRole, useStore, type StoreState } from "@/lib/naste/store";
-import type { Role } from "@/lib/naste/types";
+import { PARTNER_ID, canCreate } from "@/lib/naste/rules";
+import { clearAll, resetDemo, useStore, type StoreState } from "@/lib/naste/store";
 
 import { RoleBadge } from "./roles";
 import { ThemeToggle } from "./ThemeToggle";
@@ -61,6 +60,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   const ready = state.status === "ready";
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const items = navItems(state);
+
+  if (pathname === "/login" || pathname.startsWith("/cek")) {
+    return <div className="min-h-screen bg-background text-foreground">{children}</div>;
+  }
 
   return (
     <SidebarProvider>
@@ -121,37 +124,19 @@ export function AppShell({ children }: { children: ReactNode }) {
               </Link>
             </div>
             <div className="flex shrink-0 items-center gap-2">
-              <label
-                htmlFor="role"
-                className="hidden text-xs font-semibold text-muted-foreground lg:block"
+              <div className="hidden items-center gap-1.5 rounded-lg border border-border bg-muted/40 px-2.5 py-1.5 sm:flex">
+                <RoleBadge role={state.role} />
+                <span className="font-mono text-xs font-semibold text-muted-foreground">
+                  {PARTNER_ID[state.role]}
+                </span>
+              </div>
+              <Link
+                to="/login"
+                className={`${btnSecondary} inline-flex !min-h-10 items-center gap-1.5 !px-3 !text-xs`}
               >
-                Peran (login tiruan)
-              </label>
-              <Select
-                value={state.role}
-                disabled={!ready}
-                onValueChange={(value) => setRole(value as Role)}
-              >
-                <SelectTrigger
-                  id="role"
-                  aria-label="Peran (login tiruan)"
-                  className="h-11 w-auto max-w-[12.5rem] gap-1.5 rounded-lg bg-card px-2"
-                >
-                  <RoleBadge role={state.role} />
-                </SelectTrigger>
-                <SelectContent align="end">
-                  {ROLES.map((role) => (
-                    <SelectItem key={role} value={role} className="min-h-11">
-                      <span className="flex items-center gap-2">
-                        <RoleBadge role={role} />
-                        <span className="font-mono text-xs text-muted-foreground">
-                          {PARTNER_ID[role]}
-                        </span>
-                      </span>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                <LogOut className="size-3.5" aria-hidden />
+                <span>Ganti Akun</span>
+              </Link>
               <WalletRoleStatus role={state.role} />
               <WalletConnectButton />
               <ThemeToggle />
