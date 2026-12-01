@@ -31,6 +31,7 @@ import type { Role } from "@/lib/naste/types";
 import { RoleBadge } from "./roles";
 import { ThemeToggle } from "./ThemeToggle";
 import { btnSecondary } from "./ui";
+import { WalletConnectButton, WalletRoleStatus } from "./wallet";
 
 interface NavItem {
   to: "/" | "/buat" | "/auditor";
@@ -151,6 +152,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                   ))}
                 </SelectContent>
               </Select>
+              <WalletRoleStatus role={state.role} />
+              <WalletConnectButton />
               <ThemeToggle />
             </div>
           </div>

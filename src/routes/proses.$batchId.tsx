@@ -1,3 +1,4 @@
+import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 
@@ -64,7 +65,10 @@ function ProcessForm({
   role: Role;
   existingIds: string[];
 }) {
+  const { connection } = useConnection();
+  const { publicKey, sendTransaction } = useWallet();
   const navigate = useNavigate();
+
   const [outputId, setOutputId] = useState("");
   const [weightOut, setWeightOut] = useState("");
   const [reason, setReason] = useState("");
@@ -90,13 +94,17 @@ function ProcessForm({
     if (idProblem || "error" in parsed || ruleProblem) return;
 
     setSaving(true);
-    const result = await processBatch(role, {
-      batchId: batch.id,
-      outputId,
-      weightOut: parsed.value,
-      reason,
-      photoHash,
-    });
+    const result = await processBatch(
+      role,
+      {
+        batchId: batch.id,
+        outputId,
+        weightOut: parsed.value,
+        reason,
+        photoHash,
+      },
+      { connection, publicKey, sendTransaction },
+    );
     if (!result.ok) {
       setSaving(false);
       return setFormError(result.error);
@@ -139,7 +147,7 @@ function ProcessForm({
         <PhotoField onHash={setPhotoHash} />
         <FormError message={formError} />
         <button type="submit" className={btnPrimary} disabled={saving}>
-          {saving ? "Menyimpan…" : "Simpan PROCESSED"}
+          {saving ? "Menandatangani & menyimpan…" : "Simpan PROCESSED"}
         </button>
       </form>
     </>

@@ -1,3 +1,4 @@
+import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 
@@ -45,7 +46,10 @@ function SendPage() {
 }
 
 function SendForm({ batch, role, target }: { batch: Batch; role: Role; target: string }) {
+  const { connection } = useConnection();
+  const { publicKey, signTransaction } = useWallet();
   const navigate = useNavigate();
+
   const [weightOut, setWeightOut] = useState(String(batch.weight));
   const [reason, setReason] = useState("");
   const [photoHash, setPhotoHash] = useState<string | null>(null);
@@ -66,12 +70,16 @@ function SendForm({ batch, role, target }: { batch: Batch; role: Role; target: s
       return parsed.value > batch.weight ? setWeightError(problem) : setReasonError(problem);
     }
     setSaving(true);
-    const result = await sendBatch(role, {
-      batchId: batch.id,
-      weightOut: parsed.value,
-      reason,
-      photoHash,
-    });
+    const result = await sendBatch(
+      role,
+      {
+        batchId: batch.id,
+        weightOut: parsed.value,
+        reason,
+        photoHash,
+      },
+      { connection, publicKey, signTransaction },
+    );
     if (!result.ok) {
       setSaving(false);
       return setFormError(result.error);
@@ -83,7 +91,7 @@ function SendForm({ batch, role, target }: { batch: Batch; role: Role; target: s
     <>
       <PageTitle
         title={`Kirim ${batch.id} ke ${target}`}
-        lead={`Serah terima baru sah setelah ${target} menekan "Konfirmasi terima". Sampai saat itu batch berstatus PENDING.`}
+        lead={`Serah terima baru sah setelah ${target} menekan "Konfirmasi terima" dan menandatangani transaksi yang sama.`}
       />
       <BatchSummary batch={batch} />
       <form onSubmit={(e) => void onSubmit(e)} noValidate className="max-w-md space-y-5">
@@ -99,7 +107,7 @@ function SendForm({ batch, role, target }: { batch: Batch; role: Role; target: s
         <PhotoField onHash={setPhotoHash} />
         <FormError message={formError} />
         <button type="submit" className={btnPrimary} disabled={saving}>
-          {saving ? "Menyimpan…" : `Kirim ke ${target}`}
+          {saving ? "Menandatangani…" : `Tanda tangani & kirim ke ${target}`}
         </button>
       </form>
     </>

@@ -8,6 +8,14 @@ export const PARTNER_ID: Record<Role, string> = {
   AUDITOR: "AUD-01",
 };
 
+/** Alamat wallet Devnet terdaftar per mitra operasional. Auditor bersifat read-only. */
+export const PARTNER_WALLET: Record<Role, string> = {
+  BANK_SAMPAH: "GAFHZkvkseevcA1QKhrnxgi9mr6LtizjK8wYA2KLmEvf",
+  PENGEPUL: "GAFHZkvkseevcA1QKhrnxgi9mr6LtizjK8wYA2KLmEvf",
+  FASILITAS: "GAFHZkvkseevcA1QKhrnxgi9mr6LtizjK8wYA2KLmEvf",
+  AUDITOR: "",
+};
+
 export const ROLE_LABEL: Record<Role, string> = {
   BANK_SAMPAH: "Bank Sampah",
   PENGEPUL: "Pengepul",
@@ -20,6 +28,32 @@ export const ROLES: Role[] = ["BANK_SAMPAH", "PENGEPUL", "FASILITAS", "AUDITOR"]
 export const AUDIT_LOSS_RATIO = 0.3;
 export const MAX_WEIGHT_KG = 100_000;
 export const MAX_REASON_LENGTH = 200;
+
+export function walletForPartnerId(partnerId: string): string {
+  const role = ROLES.find((r) => PARTNER_ID[r] === partnerId);
+  return role ? PARTNER_WALLET[role] : "";
+}
+
+export function checkPartnerWallet(
+  role: Role,
+  connectedAddress: string | null | undefined,
+): { ok: true } | { ok: false; error: string } {
+  const registered = PARTNER_WALLET[role];
+  if (!registered) return { ok: true };
+  if (!connectedAddress) {
+    return {
+      ok: false,
+      error: `Hubungkan dompet Phantom untuk peran ${ROLE_LABEL[role]} terlebih dahulu.`,
+    };
+  }
+  if (connectedAddress !== registered) {
+    return {
+      ok: false,
+      error: `Wallet tidak cocok! ${ROLE_LABEL[role]} terdaftar dengan ${registered.slice(0, 4)}…${registered.slice(-4)}, sedangkan yang terhubung ${connectedAddress.slice(0, 4)}…${connectedAddress.slice(-4)}.`,
+    };
+  }
+  return { ok: true };
+}
 
 export function round2(n: number): number {
   return Math.round(n * 100) / 100;

@@ -23,7 +23,9 @@ export interface LedgerEvent {
   // --- everything below is NOT part of the hashed payload ---
   prevHash: string;
   hash: string;
-  anchorStatus: "BELUM_DIJANGKARKAN";
+  anchorStatus: "BELUM_DIJANGKARKAN" | "TERCATAT" | "PENDING_TTD";
+  txSignature?: string | null;
+  pendingTxBase64?: string | null;
   /** Batch created by a PROCESSED event (the flake batch). */
   outputBatchId: string | null;
   /** SHA-256 of an attached photo; the photo itself is never stored. */
@@ -32,7 +34,9 @@ export interface LedgerEvent {
   sample: boolean;
 }
 
-export type EventDraft = Omit<LedgerEvent, "id" | "hash" | "prevHash" | "anchorStatus">;
+export type EventDraft = Omit<LedgerEvent, "id" | "hash" | "prevHash" | "anchorStatus"> & {
+  anchorStatus?: LedgerEvent["anchorStatus"];
+};
 
 export type BatchStatus = "AKTIF" | "PENDING" | "DITUTUP";
 

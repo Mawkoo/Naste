@@ -1,0 +1,51 @@
+[
+  {
+    "id": "NASTE-01",
+    "judul": "Aturan Keseimbangan Massa (Mass Balance) dan Ambang Susut 30%",
+    "kata_kunci": ["mass balance", "keseimbangan massa", "berat", "susut", "penyusutan", "30%", "audit", "perlu audit", "alasan"],
+    "isi": "Dalam rantai pasok daur ulang PET menjadi PET flakes, berat keluar tidak boleh melebihi berat masuk (m_masuk = jumlah m_keluar + m_susut). Setiap penyusutan berat wajib disertai alasan yang jelas (misalnya pemisahan tutup, label, cairan, atau pencucian). Jika rasio penyusutan melebihi ambang kewajaran 30% dari berat masuk, sistem otomatis menandai batch dengan status Perlu audit untuk pemeriksaan lapangan.",
+    "sumber": "Spesifikasi Sistem NASTE Bab 2.1.6 & Tabel 3.4"
+  },
+  {
+    "id": "NASTE-02",
+    "judul": "Arti Bukti On-Chain dan Solana Memo Program",
+    "kata_kunci": ["memo", "on-chain", "bukti", "solana", "devnet", "hash", "sha-256", "jangkar", "tamper-evident", "asli", "palsu"],
+    "isi": "Penjangkaran ke Solana Devnet melalui Memo Program mencatat string ringkas berformat NASTE|<batchId>|<TIPE>|<hash_event>|<timestamp>. Bukti on-chain hanya membuktikan bahwa catatan digital tidak diubah sejak waktu blok pencatatan tersebut (tamper-evident). Sistem tidak pernah memvonis barang atau material pasti asli atau pasti palsu.",
+    "sumber": "Spesifikasi Sistem NASTE Bab 2.1.1, 2.1.4 & 3.2"
+  },
+  {
+    "id": "NASTE-03",
+    "judul": "Protokol Serah Terima Dual-Signature Dompet Phantom",
+    "kata_kunci": ["dual-signature", "tanda tangan ganda", "phantom", "transfer", "transferred", "received", "pending", "blockhash", "kedaluwarsa", "serah terima"],
+    "isi": "Serah terima batch antar mitra menggunakan satu transaksi Memo yang ditandatangani dua pihak (pengirim sebagai feePayer dan penerima). Status batch tetap PENDING dan kepemilikan belum berpindah sampai penerima menandatangani sebelum blockhash kedaluwarsa (sekitar 60-90 detik). Karena Solana Memo Program tidak memiliki aturan akses bawaan di level smart contract, validasi peran dan kecocokan alamat dompet ditegakkan pada lapisan aplikasi.",
+    "sumber": "Spesifikasi Sistem NASTE Bab 2.1.3, 3.3 & Analisis Keamanan Bab 4.1"
+  },
+  {
+    "id": "NASTE-04",
+    "judul": "Batasan Oracle Problem dan Hal yang Tidak Dibuktikan Sistem",
+    "kata_kunci": ["oracle", "oracle problem", "fisik", "timbangan", "jenis plastik", "tidak dibuktikan", "batasan", "kolusi", "foto"],
+    "isi": "Blockchain memiliki batasan oracle problem: sistem menjamin catatan digital tidak berubah setelah direkam, tetapi tidak dapat secara mandiri membuktikan kebenaran fisik berat, jenis polimer plastik PET, atau kejujuran operator saat pertama kali menginput data. Mitigasi dilakukan melalui konfirmasi dual-signature, pencatatan hash foto bukti penimbangan, timbangan terverifikasi, dan audit sampel lapangan.",
+    "sumber": "Spesifikasi Sistem NASTE Bab 1.4, 2.1.2 & Tabel 4.1"
+  },
+  {
+    "id": "NASTE-05",
+    "judul": "Kepatuhan UU PDP dan Pemisahan Data Off-Chain vs On-Chain",
+    "kata_kunci": ["uu pdp", "privasi", "data pribadi", "off-chain", "pseudonim", "identitas", "foto", "lokasi", "hibrida"],
+    "isi": "Sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP), NASTE menerapkan arsitektur hibrida. Identitas asli mitra, nama pengelola, alamat detail, dan file foto bukti disimpan secara privat di lapisan off-chain dan tidak pernah dikirim ke blockchain maupun layanan AI. Lapisan on-chain hanya menyimpan pengenal pseudonim (seperti BS-01, PG-01, FD-01), ID batch, tipe event, hash SHA-256, dan timestamp.",
+    "sumber": "Spesifikasi Sistem NASTE Bab 2.1.5 & 3.5"
+  },
+  {
+    "id": "NASTE-06",
+    "judul": "Rantai Hash SHA-256 dan Deteksi Manipulasi Data",
+    "kata_kunci": ["rantai hash", "hash chain", "prevhash", "manipulasi", "ubah berat", "hapus event", "putus", "auditor"],
+    "isi": "Setiap event dihitung hash SHA-256 kanoniknya dengan menautkan nilai hash event sebelumnya (H_i = SHA-256(CanonicalData(E_i) || H_{i-1})). Jika ada pihak yang mengubah angka berat atau menghapus event di tengah riwayat pada penyimpanan lokal, nilai hash hitung ulang akan berbeda dan sambungan prevHash terputus sehingga langsung terdeteksi saat Auditor memverifikasi terhadap Memo on-chain.",
+    "sumber": "Spesifikasi Sistem NASTE Bab 2.1.1 & Tabel 4.2"
+  },
+  {
+    "id": "NASTE-07",
+    "judul": "Keterbatasan Lingkungan Purwarupa dan Kepatuhan EPR",
+    "kata_kunci": ["purwarupa", "prototipe", "localstorage", "devnet", "reset", "permanen", "epr", "p.75/2019", "anchor"],
+    "isi": "Pada tahap purwarupa, data off-chain disimpan di localStorage browser sehingga belum tersinkronisasi lintas perangkat, dan jaringan Solana Devnet dapat di-reset sewaktu-waktu sehingga bukti on-chain belum bersifat permanen seperti Mainnet. Keterlacakan tonase PET hingga flakes ini dirancang untuk mendukung audit kepatuhan Extended Producer Responsibility (EPR) sesuai UU No. 18/2008 dan Permen LHK No. P.75/2019.",
+    "sumber": "Spesifikasi Sistem NASTE Bab 1.4, 2.1.6 & 4.3"
+  }
+]

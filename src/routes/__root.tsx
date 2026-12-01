@@ -13,6 +13,8 @@ import { useEffect, type ReactNode } from "react";
 import { AppShell } from "../components/naste/AppShell";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import walletCss from "@solana/wallet-adapter-react-ui/styles.css?url";
+import { NasteWalletProvider } from "../components/naste/wallet";
 
 function NotFoundComponent() {
   return (
@@ -96,6 +98,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      {
+        rel: "stylesheet",
+        href: walletCss,
+      },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -124,10 +130,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <AppShell>
-        <Outlet />
-      </AppShell>
+      <NasteWalletProvider>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <AppShell>
+          <Outlet />
+        </AppShell>
+      </NasteWalletProvider>
     </QueryClientProvider>
   );
 }

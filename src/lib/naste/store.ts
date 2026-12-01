@@ -1,6 +1,6 @@
 /**
- * The only module that touches localStorage. Everything here runs in the browser:
- * state stays at LOADING during SSR and is filled in after the first subscribe.
+- The only module that touches localStorage. Everything here runs in the browser:
+- state stays at LOADING during SSR and is filled in after the first subscribe.
  */
 import { useSyncExternalStore } from "react";
 
@@ -164,8 +164,8 @@ export function setRole(role: Role) {
 }
 
 /**
- * Appends one event. `build` sees the freshly read events and may throw to refuse.
- * Appending is the only way the app itself adds to the record; nothing edits or deletes.
+- Appends one event. `build` sees the freshly read events and may throw to refuse.
+- Appending is the only way the app itself adds to the record; nothing edits or deletes.
  */
 export function appendEvent(build: (events: LedgerEvent[]) => EventDraft): Promise<LedgerEvent> {
   return enqueue(async () => {
@@ -175,6 +175,42 @@ export function appendEvent(build: (events: LedgerEvent[]) => EventDraft): Promi
     writeEvents(next);
     setState({ ...state, status: "ready", events: next, error: null });
     return event;
+  });
+}
+
+/** Appends a pre-built event (e.g. after receiving Solana txSignature). */
+export function appendBuiltEvent(event: LedgerEvent): Promise<LedgerEvent> {
+  return enqueue(async () => {
+    const events = readEvents() ?? [];
+    const next = [...events, event];
+    writeEvents(next);
+    setState({ ...state, status: "ready", events: next, error: null });
+    return event;
+  });
+}
+
+/** Marks the pending TRANSFERRED event as anchored and appends RECEIVED after dual-signature confirms. */
+export function finalizeDualTransfer(
+  transferEventId: string,
+  txSignature: string,
+  receivedEvent: LedgerEvent,
+): Promise<LedgerEvent> {
+  return enqueue(async () => {
+    const events = readEvents() ?? [];
+    const updated = events.map((e) =>
+      e.id === transferEventId
+        ? {
+            ...e,
+            anchorStatus: "TERCATAT" as const,
+            txSignature,
+            pendingTxBase64: null,
+          }
+        : e,
+    );
+    const next = [...updated, receivedEvent];
+    writeEvents(next);
+    setState({ ...state, status: "ready", events: next, error: null });
+    return receivedEvent;
   });
 }
 

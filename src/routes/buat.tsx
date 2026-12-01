@@ -1,3 +1,4 @@
+import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 
@@ -28,7 +29,10 @@ function CreatePage() {
 }
 
 function CreateForm({ state }: { state: StoreState }) {
+  const { connection } = useConnection();
+  const { publicKey, sendTransaction } = useWallet();
   const navigate = useNavigate();
+
   const [id, setId] = useState("");
   const [weight, setWeight] = useState("");
   const [photoHash, setPhotoHash] = useState<string | null>(null);
@@ -50,7 +54,11 @@ function CreateForm({ state }: { state: StoreState }) {
     if (idProblem || "error" in parsed) return;
 
     setSaving(true);
-    const result = await createBatch(state.role, { id, weight: parsed.value, photoHash });
+    const result = await createBatch(
+      state.role,
+      { id, weight: parsed.value, photoHash },
+      { connection, publicKey, sendTransaction },
+    );
     setSaving(false);
     if (!result.ok) {
       setFormError(result.error);
@@ -90,7 +98,7 @@ function CreateForm({ state }: { state: StoreState }) {
         <PhotoField onHash={setPhotoHash} />
         <FormError message={formError} />
         <button type="submit" className={btnPrimary} disabled={saving}>
-          {saving ? "Menyimpan…" : "Simpan batch"}
+          {saving ? "Menandatangani & menyimpan…" : "Simpan batch"}
         </button>
       </form>
     </>

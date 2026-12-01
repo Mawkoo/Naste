@@ -1,3 +1,4 @@
+import type { OnChainVerifyResult } from "./solana";
 import { GENESIS, type EventDraft, type LedgerEvent } from "./types";
 
 type HashedFields = Pick<
@@ -59,7 +60,14 @@ export async function buildEvent(
   const prevHash = last ? last.hash : GENESIS;
   const id = nextEventId(events);
   const hash = await computeEventHash({ ...draft, id }, prevHash);
-  return { ...draft, id, prevHash, hash, anchorStatus: "BELUM_DIJANGKARKAN" };
+  return {
+    ...draft,
+    id,
+    prevHash,
+    hash,
+    anchorStatus: draft.anchorStatus ?? "BELUM_DIJANGKARKAN",
+    txSignature: draft.txSignature ?? null,
+  };
 }
 
 export async function buildChain(drafts: readonly EventDraft[]): Promise<LedgerEvent[]> {
@@ -75,6 +83,8 @@ export interface VerifyRow {
   /** prevHash equals the stored hash of the event before it (GENESIS for the first). */
   linkOk: boolean;
   recomputed: string;
+  /** Hasil pencocokan dengan Memo di Solana Devnet (diisi saat Auditor memverifikasi). */
+  onChain?: OnChainVerifyResult;
 }
 
 export async function verifyChain(events: readonly LedgerEvent[]): Promise<VerifyRow[]> {
