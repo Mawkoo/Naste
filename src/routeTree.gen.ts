@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuditorRouteImport } from './routes/auditor'
+import { Route as BuatRouteImport } from './routes/buat'
+import { Route as BatchBatchIdRouteImport } from './routes/batch.$batchId'
+import { Route as KirimBatchIdRouteImport } from './routes/kirim.$batchId'
+import { Route as ProsesBatchIdRouteImport } from './routes/proses.$batchId'
+import { Route as TerimaBatchIdRouteImport } from './routes/terima.$batchId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuditorRoute = AuditorRouteImport.update({
+  id: '/auditor',
+  path: '/auditor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuatRoute = BuatRouteImport.update({
+  id: '/buat',
+  path: '/buat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BatchBatchIdRoute = BatchBatchIdRouteImport.update({
+  id: '/batch/$batchId',
+  path: '/batch/$batchId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KirimBatchIdRoute = KirimBatchIdRouteImport.update({
+  id: '/kirim/$batchId',
+  path: '/kirim/$batchId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProsesBatchIdRoute = ProsesBatchIdRouteImport.update({
+  id: '/proses/$batchId',
+  path: '/proses/$batchId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerimaBatchIdRoute = TerimaBatchIdRouteImport.update({
+  id: '/terima/$batchId',
+  path: '/terima/$batchId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auditor': typeof AuditorRoute
+  '/buat': typeof BuatRoute
+  '/batch/$batchId': typeof BatchBatchIdRoute
+  '/kirim/$batchId': typeof KirimBatchIdRoute
+  '/proses/$batchId': typeof ProsesBatchIdRoute
+  '/terima/$batchId': typeof TerimaBatchIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auditor': typeof AuditorRoute
+  '/buat': typeof BuatRoute
+  '/batch/$batchId': typeof BatchBatchIdRoute
+  '/kirim/$batchId': typeof KirimBatchIdRoute
+  '/proses/$batchId': typeof ProsesBatchIdRoute
+  '/terima/$batchId': typeof TerimaBatchIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auditor': typeof AuditorRoute
+  '/buat': typeof BuatRoute
+  '/batch/$batchId': typeof BatchBatchIdRoute
+  '/kirim/$batchId': typeof KirimBatchIdRoute
+  '/proses/$batchId': typeof ProsesBatchIdRoute
+  '/terima/$batchId': typeof TerimaBatchIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auditor'
+    | '/buat'
+    | '/batch/$batchId'
+    | '/kirim/$batchId'
+    | '/proses/$batchId'
+    | '/terima/$batchId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auditor'
+    | '/buat'
+    | '/batch/$batchId'
+    | '/kirim/$batchId'
+    | '/proses/$batchId'
+    | '/terima/$batchId'
+  id:
+    | '__root__'
+    | '/'
+    | '/auditor'
+    | '/buat'
+    | '/batch/$batchId'
+    | '/kirim/$batchId'
+    | '/proses/$batchId'
+    | '/terima/$batchId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuditorRoute: typeof AuditorRoute
+  BuatRoute: typeof BuatRoute
+  BatchBatchIdRoute: typeof BatchBatchIdRoute
+  KirimBatchIdRoute: typeof KirimBatchIdRoute
+  ProsesBatchIdRoute: typeof ProsesBatchIdRoute
+  TerimaBatchIdRoute: typeof TerimaBatchIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auditor': {
+      id: '/auditor'
+      path: '/auditor'
+      fullPath: '/auditor'
+      preLoaderRoute: typeof AuditorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/buat': {
+      id: '/buat'
+      path: '/buat'
+      fullPath: '/buat'
+      preLoaderRoute: typeof BuatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/batch/$batchId': {
+      id: '/batch/$batchId'
+      path: '/batch/$batchId'
+      fullPath: '/batch/$batchId'
+      preLoaderRoute: typeof BatchBatchIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kirim/$batchId': {
+      id: '/kirim/$batchId'
+      path: '/kirim/$batchId'
+      fullPath: '/kirim/$batchId'
+      preLoaderRoute: typeof KirimBatchIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/proses/$batchId': {
+      id: '/proses/$batchId'
+      path: '/proses/$batchId'
+      fullPath: '/proses/$batchId'
+      preLoaderRoute: typeof ProsesBatchIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terima/$batchId': {
+      id: '/terima/$batchId'
+      path: '/terima/$batchId'
+      fullPath: '/terima/$batchId'
+      preLoaderRoute: typeof TerimaBatchIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuditorRoute: AuditorRoute,
+  BuatRoute: BuatRoute,
+  BatchBatchIdRoute: BatchBatchIdRoute,
+  KirimBatchIdRoute: KirimBatchIdRoute,
+  ProsesBatchIdRoute: ProsesBatchIdRoute,
+  TerimaBatchIdRoute: TerimaBatchIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

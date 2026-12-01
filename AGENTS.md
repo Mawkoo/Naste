@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## NASTE architecture
+
+- All persistence goes through `src/lib/naste/store.ts`; no other file touches localStorage. Why: one place to swap for a backend later.
+- localStorage and Web Crypto run only in the browser (store starts in `subscribe`, hashing in handlers/effects); SSR renders the loading state. Why: neither exists on the server.
+- Batches are derived from the event list (`deriveBatches`), never stored. Why: events are the single append-only source of truth.
+- The app only appends events (`appendEvent`); the tamper functions in the store are the sole, labelled exception. Why: records must be immutable through the UI.
+- The hashed payload is the field list in `canonicalPayload` plus the previous hash; `hash`, `prevHash`, anchor status, `outputBatchId`, `photoHash` and `sample` stay out. Why: the brief fixes the hashed fields.
+- Business rules live as pure functions in `src/lib/naste/rules.ts`, tested in `src/test/naste-rules.test.ts`; `actions.ts` re-checks them before appending.
+- Events carry only pseudonymous partner IDs (BS-01, PG-01, FD-01). UI copy is Indonesian, with no animations, and never says "asli", "terbukti" or "tervalidasi".
+- No runtime dependencies beyond the template for NASTE features.
