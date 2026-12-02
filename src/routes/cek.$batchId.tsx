@@ -15,6 +15,7 @@ import { useEffect, useMemo, useState } from "react";
 import { StatusBadges } from "@/components/naste/BatchCard";
 import { EventTimeline } from "@/components/naste/EventTimeline";
 import { ThemeToggle } from "@/components/naste/ThemeToggle";
+import { TrackingRingkasBatch } from "@/components/naste/TrackingRingkasBatch";
 import {
   Badge,
   StoreGate,
@@ -359,6 +360,9 @@ function PublicBatchReport({
           </ol>
         </section>
       ) : null}
+
+      {/* Pelacakan Ringkas Gaya Paket */}
+      <TrackingRingkasBatch batch={batch} lineage={lineage} />
 
       {/* Timeline Event */}
       <section>
