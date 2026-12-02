@@ -252,8 +252,14 @@ function TamperTool({ events }: { events: LedgerEvent[] }) {
     const [deleteError, setDeleteError] = useState<string | null>(null);
     const [done, setDone] = useState<string | null>(null);
 
-    // Without anchoring, removing the newest event leaves a shorter but consistent chain.
-    const deletable = events.slice(0, -1);
+    // Kecualikan event terakhir di tiap batch agar rantai ujung tiap batch tetap terlindungi saat demo.
+    const lastEventIdByBatch = new Map<string, string>();
+    for (const e of events) {
+        lastEventIdByBatch.set(e.batchId, e.id);
+    }
+    const deletable = events.filter(
+        (e) => lastEventIdByBatch.get(e.batchId) !== e.id,
+    );
     const label = (e: LedgerEvent) => `${e.id} · ${e.batchId} · ${e.type}`;
 
     async function onChangeWeight() {
@@ -380,7 +386,7 @@ function TamperTool({ events }: { events: LedgerEvent[] }) {
                         </h3>
 
                         <Field
-                            label="Event yang dihapus"
+                            label="Event terakhir pada masing-masing batch tidak ditawarkan agar demo manipulasi rantai tetap valid."
                             htmlFor="tamper-delete-event"
                             hint="Event terakhir tidak ditawarkan: tanpa penjangkaran, penghapusan di ujung rantai tidak terlihat oleh verifikasi."
                             error={deleteError}

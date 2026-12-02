@@ -20,7 +20,18 @@ export function NasteWalletProvider({ children }: { children: ReactNode }) {
   );
 }
 
+const WALLET_LABELS = {
+  "no-wallet": "Hubungkan Wallet",
+  "has-wallet": "Hubungkan Wallet",
+  connecting: "Menghubungkan…",
+  "change-wallet": "Ganti Wallet",
+  "copy-address": "Salin Alamat",
+  copied: "Tersalin",
+  disconnect: "Putuskan",
+} as const;
+
 export function WalletConnectButton() {
+  const { publicKey, connecting } = useWallet();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -34,7 +45,9 @@ export function WalletConnectButton() {
   return (
     <WalletMultiButton
       style={{ height: "2.75rem", borderRadius: "0.5rem", fontSize: "0.875rem" }}
-    />
+    >
+      {!publicKey ? (connecting ? "Menghubungkan…" : "Hubungkan Wallet") : undefined}
+    </WalletMultiButton>
   );
 }
 
@@ -46,12 +59,29 @@ export function WalletRoleStatus({ role }: { role: Role }) {
     setMounted(true);
   }, []);
 
-  if (!mounted || role === "AUDITOR") return null;
+  if (!mounted) return null;
 
-  const check = checkPartnerWallet(role, publicKey?.toBase58());
+  if (!publicKey) {
+    if (role === "AUDITOR") return null;
+    return (
+      <span className="hidden rounded-md border border-border bg-muted/60 px-2.5 py-1 text-xs font-medium text-muted-foreground sm:inline-block">
+        Wallet belum terhubung
+      </span>
+    );
+  }
+
+  if (role === "AUDITOR") {
+    return (
+      <span className="hidden rounded-md bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary sm:inline-block">
+        Wallet Auditor
+      </span>
+    );
+  }
+
+  const check = checkPartnerWallet(role, publicKey.toBase58());
   if (check.ok) {
     return (
-      <span className="hidden rounded-md bg-emerald-500/15 px-2 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400 xl:inline-block">
+      <span className="hidden rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400 sm:inline-block">
         Wallet cocok
       </span>
     );
@@ -60,7 +90,7 @@ export function WalletRoleStatus({ role }: { role: Role }) {
   return (
     <span
       title={check.error}
-      className="hidden rounded-md bg-destructive/15 px-2 py-1 text-xs font-medium text-destructive xl:inline-block"
+      className="hidden rounded-md bg-destructive/15 px-2.5 py-1 text-xs font-medium text-destructive sm:inline-block"
     >
       Wallet tidak sesuai peran
     </span>
