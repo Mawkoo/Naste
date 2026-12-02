@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 
 import { formatKg } from "@/lib/naste/format";
-import { canProcess, canReceive, canSend, sendTarget } from "@/lib/naste/rules";
+import { canProcess, canReceive, canSend, canSplit, sendTarget } from "@/lib/naste/rules";
 import type { Batch, Role } from "@/lib/naste/types";
 
-import { Badge, btnPrimary, linkClass } from "./ui";
+import { Badge, btnPrimary, btnSecondary, linkClass } from "./ui";
 
 export function StatusBadges({ batch }: { batch: Batch }) {
   return (
@@ -36,6 +36,11 @@ export function BatchActions({ batch, role }: { batch: Batch; role: Role }) {
       {canSend(batch, role) ? (
         <Link to="/kirim/$batchId" params={params} className={btnPrimary}>
           Kirim ke {sendTarget(role)}
+        </Link>
+      ) : null}
+      {canSplit(batch, role) ? (
+        <Link to="/pecah/$batchId" params={params} className={btnSecondary}>
+          Pecah (SPLIT)
         </Link>
       ) : null}
       {canProcess(batch, role) ? (

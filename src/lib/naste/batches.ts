@@ -44,6 +44,39 @@ export function deriveBatches(events: readonly LedgerEvent[]): Batch[] {
       batch.holder = e.to;
       batch.status = "AKTIF";
       batch.pendingTo = null;
+    } else if (e.type === "SPLIT") {
+      batch.status = "DITUTUP";
+      batch.pendingTo = null;
+      for (const out of e.splitOutputs ?? []) {
+        const child = ensure(out.id, e, "PET");
+        child.kind = "PET";
+        child.weight = out.weight;
+        child.holder = e.to;
+        child.status = "AKTIF";
+        child.pendingTo = null;
+        child.parentId = batch.id;
+        child.parentIds = [batch.id];
+        child.events.push(e);
+        if (!batch.childIds.includes(child.id)) batch.childIds.push(child.id);
+      }
+    } else if (e.type === "MERGED") {
+      batch.kind = "PET";
+      batch.weight = e.weightOut;
+      batch.holder = e.to;
+      batch.status = "AKTIF";
+      batch.pendingTo = null;
+      const sources = e.mergedFrom ?? [];
+      batch.parentId = sources[0] ?? null;
+      batch.parentIds = [...sources];
+      for (const srcId of sources) {
+        const src = map.get(srcId);
+        if (src) {
+          src.status = "DITUTUP";
+          src.pendingTo = null;
+          src.events.push(e);
+          if (!src.childIds.includes(batch.id)) src.childIds.push(batch.id);
+        }
+      }
     } else {
       batch.status = "DITUTUP";
       batch.pendingTo = null;

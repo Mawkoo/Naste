@@ -94,9 +94,20 @@ export function EventItem({
         <Row label="Berat keluar">{formatKg(event.weightOut)}</Row>
         <Row label="Susut">{formatKg(event.loss)}</Row>
         {event.reason ? <Row label="Alasan susut">{event.reason}</Row> : null}
-        {event.outputBatchId ? (
+        {event.splitOutputs && event.splitOutputs.length > 0 ? (
+          <Row label="Sub-batch">
+            <span className="font-mono">
+              {event.splitOutputs.map((o) => `${o.id} (${formatKg(o.weight)})`).join(", ")}
+            </span>
+          </Row>
+        ) : event.outputBatchId ? (
           <Row label="Batch hasil">
             <span className="font-mono">{event.outputBatchId}</span>
+          </Row>
+        ) : null}
+        {event.mergedFrom && event.mergedFrom.length > 0 ? (
+          <Row label="Batch asal">
+            <span className="font-mono">{event.mergedFrom.join(", ")}</span>
           </Row>
         ) : null}
         {event.photoHash ? (

@@ -19,6 +19,8 @@ export const EVENT_LABEL: Record<EventType, string> = {
   TRANSFERRED: "Dikirim",
   RECEIVED: "Diterima",
   PROCESSED: "Diproses jadi flake",
+  SPLIT: "Dipecah (Split)",
+  MERGED: "Digabung (Merged)",
 };
 
 export const STATUS_LABEL: Record<BatchStatus, string> = {

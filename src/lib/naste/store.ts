@@ -39,7 +39,7 @@ function fail(error: unknown) {
 
 export class StoreError extends Error {}
 
-const EVENT_TYPES = ["COLLECTED", "TRANSFERRED", "RECEIVED", "PROCESSED"];
+const EVENT_TYPES = ["COLLECTED", "TRANSFERRED", "RECEIVED", "PROCESSED", "SPLIT", "MERGED"];
 
 function isEvent(value: unknown): value is LedgerEvent {
   if (typeof value !== "object" || value === null) return false;
