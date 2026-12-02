@@ -78,7 +78,14 @@ app.post("/api/agent", async (req, res) => {
       });
     }
 
-    const pertanyaan = pertanyaanRaw.trim().slice(0, 500);
+    const pertanyaan = pertanyaanRaw.trim();
+    if (pertanyaan.length > 500) {
+      return res.status(400).json({
+        ok: false,
+        error: "Pertanyaan maksimal 500 karakter.",
+      });
+    }
+
     const batchData = sanitasiBatchData(req.body?.batchData);
 
     const hasil = await jalankanAgent({ pertanyaan, batchData });

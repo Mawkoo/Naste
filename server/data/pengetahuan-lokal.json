@@ -9,7 +9,7 @@
   {
     "id": "NASTE-02",
     "judul": "Arti Bukti On-Chain dan Solana Memo Program",
-    "kata_kunci": ["memo", "on-chain", "bukti", "solana", "devnet", "hash", "sha-256", "jangkar", "tamper-evident", "asli", "palsu"],
+    "kata_kunci": ["memo", "on-chain", "bukti", "solana", "devnet", "hash", "sha-256", "jangkar", "tamper-evident", "asli", "palsu", "keaslian", "dijangkarkan"],
     "isi": "Penjangkaran ke Solana Devnet melalui Memo Program mencatat string ringkas berformat NASTE|<batchId>|<TIPE>|<hash_event>|<timestamp>. Bukti on-chain hanya membuktikan bahwa catatan digital tidak diubah sejak waktu blok pencatatan tersebut (tamper-evident). Sistem tidak pernah memvonis barang atau material pasti asli atau pasti palsu.",
     "sumber": "Spesifikasi Sistem NASTE Bab 2.1.1, 2.1.4 & 3.2"
   },
@@ -23,7 +23,7 @@
   {
     "id": "NASTE-04",
     "judul": "Batasan Oracle Problem dan Hal yang Tidak Dibuktikan Sistem",
-    "kata_kunci": ["oracle", "oracle problem", "fisik", "timbangan", "jenis plastik", "tidak dibuktikan", "batasan", "kolusi", "foto"],
+    "kata_kunci": ["oracle", "oracle problem", "fisik", "timbangan", "jenis plastik", "tidak dibuktikan", "batasan", "kolusi", "foto", "asli", "palsu", "keaslian"],
     "isi": "Blockchain memiliki batasan oracle problem: sistem menjamin catatan digital tidak berubah setelah direkam, tetapi tidak dapat secara mandiri membuktikan kebenaran fisik berat, jenis polimer plastik PET, atau kejujuran operator saat pertama kali menginput data. Mitigasi dilakukan melalui konfirmasi dual-signature, pencatatan hash foto bukti penimbangan, timbangan terverifikasi, dan audit sampel lapangan.",
     "sumber": "Spesifikasi Sistem NASTE Bab 1.4, 2.1.2 & Tabel 4.1"
   },
