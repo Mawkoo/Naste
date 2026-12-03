@@ -1,6 +1,7 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Lock, QrCode, Recycle } from "lucide-react";
 
+import { AlurSistem } from "@/components/naste/AlurSistem";
 import { ROLE_STYLE, RoleBadge } from "@/components/naste/roles";
 import { ThemeToggle } from "@/components/naste/ThemeToggle";
 import { btnPrimary } from "@/components/naste/ui";
@@ -122,10 +123,14 @@ function LoginPage() {
           })}
         </div>
 
+        <div className="mt-6">
+          <AlurSistem />
+        </div>
+
         <div className="mt-6 flex items-start gap-2 rounded-lg border border-border bg-muted/50 p-3 text-xs text-muted-foreground">
           <Lock className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
           <span>
-            <strong>Kepatuhan UU PDP:</strong> Sistem menggunakan pengenal pseudonim (
+            <strong>Perlindungan Data Pribadi (UU PDP):</strong> Sistem menggunakan pengenal pseudonim (
             <span className="font-mono">BS-01</span>, <span className="font-mono">PG-01</span>,{" "}
             <span className="font-mono">FD-01</span>, <span className="font-mono">AUD-01</span>)
             untuk memisahkan identitas mitra dari catatan publik blockchain.
@@ -139,7 +144,7 @@ function LoginPage() {
                 Pembeli atau Pihak Ketiga?
               </p>
               <p className="text-xs text-muted-foreground">
-                Cek keaslian batch PET & bukti blockchain secara publik tanpa perlu akun mitra.
+                Cek integritas batch PET & bukti blockchain secara publik tanpa perlu akun mitra.
               </p>
             </div>
           </div>

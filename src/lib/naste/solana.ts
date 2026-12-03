@@ -59,10 +59,15 @@ export async function anchorSingleMemo(
   }).add(instruction);
 
   const signature = await ctx.sendTransaction(tx, ctx.connection);
-  await ctx.connection.confirmTransaction(
+  const confirmation = await ctx.connection.confirmTransaction(
     { signature, blockhash, lastValidBlockHeight },
     "confirmed",
   );
+  if (confirmation.value.err) {
+    throw new Error(
+      `Transaksi Memo gagal dikonfirmasi di Solana Devnet: ${JSON.stringify(confirmation.value.err)}`,
+    );
+  }
 
   return signature;
 }
@@ -139,7 +144,12 @@ export async function completeDualMemo(
 
   try {
     const signature = await ctx.connection.sendRawTransaction(fullySigned.serialize());
-    await ctx.connection.confirmTransaction(signature, "confirmed");
+    const confirmation = await ctx.connection.confirmTransaction(signature, "confirmed");
+    if (confirmation.value.err) {
+      throw new Error(
+        `Transaksi dual-signature gagal di Solana Devnet: ${JSON.stringify(confirmation.value.err)}`,
+      );
+    }
     return signature;
   } catch (error) {
     const msg = error instanceof Error ? error.message : String(error);
